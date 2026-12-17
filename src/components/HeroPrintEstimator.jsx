@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   CreditCard,
   Tag,
@@ -13,15 +13,20 @@ import {
   CheckCircle,
   Clock,
   ArrowRight,
-  Package,
-  ShieldCheck,
-  Truck,
   Upload,
 } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
 import { trackWhatsAppClick } from '../utils/analytics'
-import { getServiceWhatsAppUrl, WHATSAPP_PHONE, getWhatsAppUrl } from '../utils/whatsapp'
+import { WHATSAPP_PHONE } from '../utils/whatsapp'
 import { SantaHat } from './ChristmasDecor'
+
+const VOLUME_TIER_LABELS = [
+  'Standard Run • Volume tiers start at 2nd tier',
+  'Volume Discount Tier • Multi-Pack Savings',
+  'Business Volume Tier • Priority Press Savings',
+  'Corporate Volume Tier • Commercial Rate Applied',
+  'Enterprise Pressroom Tier • Best Unit Rate',
+]
 
 const ESTIMATOR_PRODUCTS = [
   {
@@ -38,32 +43,28 @@ const ESTIMATOR_PRODUCTS = [
     unit: 'pcs',
     options: [
       {
-        id: 'cotton-foil',
-        name: '600 GSM Cotton + 24K Gold Foil',
+        id: 'cotton-600',
+        name: '600 GSM Cotton',
         tag: 'Signature VIP',
-        prices: { 100: 195, 250: 290, 500: 390, 1000: 590, 2500: 1150 },
-        desc: 'Presidential double-thick cotton with mirror gold hot foil',
+        desc: 'Presidential double-thick Italian cotton with 24K hot foil & deboss options',
+      },
+      {
+        id: 'timber-700',
+        name: '700 GSM Timber Name Cards',
+        tag: 'Ultra-Thick',
+        desc: '700 GSM architectural triple-ply stock with hand-gilded or painted edges',
       },
       {
         id: 'velvet-softtouch',
         name: '350 GSM Velvet Soft-Touch',
         tag: 'Best Seller',
-        prices: { 100: 95, 250: 140, 500: 190, 1000: 280, 2500: 550 },
-        desc: 'Tactile peach-skin velvet lamination with rich colors',
+        desc: 'Tactile peach-skin velvet lamination with rich Heidelberg colors',
       },
       {
-        id: 'triplex-edge',
-        name: '700 GSM Triplex Painted Edge',
-        tag: 'Ultra-Thick',
-        prices: { 100: 240, 250: 350, 500: 480, 1000: 750, 2500: 1450 },
-        desc: 'Triple-layer sandwich stock with hand-gilded foil edges',
-      },
-      {
-        id: 'standard-matte',
-        name: '350 GSM Standard Matte Silk',
+        id: 'standard-350',
+        name: '350 GSM Standard',
         tag: 'Express Economy',
-        prices: { 100: 65, 250: 95, 500: 130, 1000: 190, 2500: 380 },
-        desc: 'Smooth silk artboard with protective matte coating',
+        desc: 'Smooth silk artboard with protective matte or gloss lamination',
       },
     ],
   },
@@ -84,28 +85,24 @@ const ESTIMATOR_PRODUCTS = [
         id: 'die-cut-vinyl',
         name: 'Custom Shape Die-Cut Vinyl',
         tag: 'Contour Cut',
-        prices: { 100: 75, 250: 120, 500: 180, 1000: 280, 2500: 520 },
         desc: 'Precision laser-cut contour outline on heavy waterproof vinyl',
       },
       {
         id: 'holographic-foil',
         name: 'Holographic Rainbow Foil',
         tag: 'Shimmering Prism',
-        prices: { 100: 95, 250: 160, 500: 240, 1000: 380, 2500: 720 },
         desc: 'Spectacular iridescent color-shifting metallic vinyl decals',
       },
       {
         id: 'clear-transparent',
         name: 'Ultra-Clear Transparent Decals',
         tag: 'Glass & Bottle',
-        prices: { 100: 85, 250: 140, 500: 210, 1000: 320, 2500: 610 },
         desc: 'Optically clear see-through vinyl with opaque white ink underbase',
       },
       {
         id: 'roll-labels',
         name: 'Packaging Roll Labels',
         tag: 'Machine Roll',
-        prices: { 100: 120, 250: 180, 500: 260, 1000: 390, 2500: 690 },
         desc: 'Continuous roll labels for bottles, jars & automated dispensers',
       },
     ],
@@ -127,28 +124,24 @@ const ESTIMATOR_PRODUCTS = [
         id: 'a5-promotional',
         name: 'A5 Standard Promotional (170 GSM Silk)',
         tag: 'Most Popular',
-        prices: { 250: 120, 500: 165, 1000: 230, 2500: 420, 5000: 750 },
         desc: 'Double-sided high-impact marketing flyers on premium European silk',
       },
       {
         id: 'a4-corporate',
         name: 'A4 Corporate Handbills (170 GSM Silk)',
         tag: 'Full Page',
-        prices: { 250: 175, 500: 240, 1000: 360, 2500: 690, 5000: 1250 },
         desc: 'Spacious presentation format for catalogs, menus & corporate sheets',
       },
       {
         id: 'dl-slim',
         name: 'DL Event Slim Flyers (170 GSM)',
         tag: 'Rack Card',
-        prices: { 250: 95, 500: 140, 1000: 195, 2500: 360, 5000: 640 },
         desc: 'Pocket-friendly event invitations and promotional voucher slips',
       },
       {
         id: 'folded-leaflets',
         name: 'Bi-Fold / Tri-Fold Leaflets (250 GSM)',
         tag: 'Multi-Panel',
-        prices: { 250: 220, 500: 310, 1000: 480, 2500: 890, 5000: 1580 },
         desc: 'Scored & folded mini-brochures on heavy luxury artcard',
       },
     ],
@@ -170,21 +163,18 @@ const ESTIMATOR_PRODUCTS = [
         id: 'royal-laser-120',
         name: '120 GSM Royal Laser Bond',
         tag: 'Corporate Standard',
-        prices: { 100: 110, 250: 160, 500: 220, 1000: 320, 2500: 590 },
         desc: 'Laser & inkjet guaranteed ultra-smooth high-opacity executive paper',
       },
       {
         id: 'textured-linen',
         name: 'Textured Linen Artboard Paper',
         tag: 'Woven Texture',
-        prices: { 100: 160, 250: 230, 500: 320, 1000: 480, 2500: 890 },
         desc: 'Distinctive cross-hatched tactile linen texture for legal & VIP letters',
       },
       {
         id: 'corporate-envelopes',
         name: 'Branded Envelopes (DL Peel & Seal)',
         tag: 'Mailing Suite',
-        prices: { 100: 130, 250: 190, 500: 280, 1000: 420, 2500: 790 },
         desc: '120 GSM self-adhesive peel & seal envelopes with full flap branding',
       },
     ],
@@ -206,21 +196,18 @@ const ESTIMATOR_PRODUCTS = [
         id: 'standard-85',
         name: '85×200 cm Standard Heavy Aluminum',
         tag: 'Trade Show Standard',
-        prices: { 1: 110, 2: 190, 5: 420, 10: 750 },
         desc: 'Vivid anti-curl stoplight grey-back blockout film with padded carry bag',
       },
       {
         id: 'wide-100',
         name: '100×200 cm Wide Exhibition Banner',
         tag: 'Wide Stage',
-        prices: { 1: 160, 2: 290, 5: 650, 10: 1150 },
         desc: 'Extra wide stage backdrop presentation banner for events & conferences',
       },
       {
         id: 'luxury-teardrop',
         name: '85×200 cm Luxury Teardrop Chrome Base',
         tag: 'VIP Chrome Stand',
-        prices: { 1: 180, 2: 320, 5: 720, 10: 1290 },
         desc: 'Sleek teardrop base with chrome endcaps, no swing-out feet needed',
       },
     ],
@@ -239,7 +226,6 @@ const LUXURY_FINISHES_GALLERY = [
     tag: 'Mirror Metallic',
     desc: 'Deep metallic foil pressed with custom heated brass dies for sharp, mirror-reflective crests and logos on luxurious duplexed cotton.',
     highlights: ['Mirror 24K Gold or Silver foil', 'Sculptural raised deboss / emboss', 'Tactile heavy cotton artboard'],
-    priceFrom: '195',
   },
   {
     id: 'velvet-uv',
@@ -252,7 +238,6 @@ const LUXURY_FINISHES_GALLERY = [
     tag: 'Tactile Contrast',
     desc: 'Irresistible peach-skin matte laminate paired with glossy, high-build clear polymer Spot UV that you can feel with your fingertips.',
     highlights: ['Micro-thin velvet soft-touch film', 'Raised 3D gloss UV varnish (50 micron)', 'Vivid Heidelberg CMYK calibration'],
-    priceFrom: '140',
   },
   {
     id: 'painted-edge',
@@ -265,12 +250,11 @@ const LUXURY_FINISHES_GALLERY = [
     tag: 'Hand-Gilded',
     desc: 'Extra-thick triple-ply cardstock with hand-gilded metallic foil edges. Looks stunning when presented at executive and VIP meetings.',
     highlights: ['Mirror gold, silver or rose gold edges', 'Solid 700 GSM rigidity (never bends)', 'Velvet laminate surface on both sides'],
-    priceFrom: '240',
   },
 ]
 
 export default function HeroPrintEstimator() {
-  const [activeTab, setActiveTab] = useState('estimator') // 'estimator' | 'finishes' | 'samples'
+  const [activeTab, setActiveTab] = useState('estimator') // 'estimator' | 'finishes'
   const [selectedProductIdx, setSelectedProductIdx] = useState(0)
   const [selectedOptionIdx, setSelectedOptionIdx] = useState(0)
   const [selectedQtyIdx, setSelectedQtyIdx] = useState(1) // default to 2nd tier (e.g. 250 pcs or 2 banners)
@@ -279,12 +263,11 @@ export default function HeroPrintEstimator() {
   const product = ESTIMATOR_PRODUCTS[selectedProductIdx] || ESTIMATOR_PRODUCTS[0]
   const option = product.options[selectedOptionIdx] || product.options[0]
   const quantity = product.quantities[selectedQtyIdx] !== undefined ? product.quantities[selectedQtyIdx] : product.quantities[0]
-  const estimatedPrice = option.prices[quantity] || option.prices[product.quantities[0]] || 120
+  const volumeTierNote = VOLUME_TIER_LABELS[Math.min(selectedQtyIdx, VOLUME_TIER_LABELS.length - 1)]
 
   const handleProductChange = (idx) => {
     setSelectedProductIdx(idx)
     setSelectedOptionIdx(0)
-    // Keep quantity index in bounds
     const nextProduct = ESTIMATOR_PRODUCTS[idx]
     if (selectedQtyIdx >= nextProduct.quantities.length) {
       setSelectedQtyIdx(0)
@@ -309,12 +292,13 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
   return (
     <div className="relative w-full max-w-[590px] mx-auto min-w-0">
       {/* Outer Elevated Luxury Card Container */}
-      <div className="relative rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] shadow-2xl text-[#352719] p-4 sm:p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C5A989] hover:shadow-[0_24px_50px_-12px_rgba(121, 92, 67, 0.1)]">
-        {/* Small Santa hat resting on the top-right corner (decorative only) */}
+      <div className="relative rounded-3xl border border-[#DED2C1] bg-[#FAF8F3]/95 shadow-[0_22px_55px_-18px_rgba(53,39,25,0.2)] text-[#352719] p-4 sm:p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C5A989] hover:shadow-[0_26px_60px_-14px_rgba(121,92,67,0.22)] ring-1 ring-[#D4AF65]/15">
+        {/* Small plush Santa hat resting on the top-right corner (decorative only) */}
         <SantaHat
-          size={54}
-          className="pointer-events-none absolute -right-4 -top-6 z-20 rotate-[10deg] select-none drop-shadow-[0_4px_6px_rgba(53,39,25,0.16)]"
+          size={52}
+          className="pointer-events-none absolute -right-2.5 sm:-right-4 -top-5 sm:-top-6 z-20 rotate-[12deg] select-none drop-shadow-[0_6px_10px_rgba(53,39,25,0.2)]"
         />
+
         {/* Top Mode Navigation Switcher Tabs */}
         <div className="mb-4 flex items-center justify-between gap-1.5 rounded-2xl border border-[#DED2C1] bg-[#F5F0E7] p-1.5 shadow-xs">
           <div className="flex items-center gap-1 w-full sm:w-auto">
@@ -345,8 +329,8 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
             </button>
           </div>
 
-          <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/30">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             Live Prepress
           </span>
         </div>
@@ -382,7 +366,7 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
                       onClick={() => handleProductChange(idx)}
                       className={`flex flex-col items-center justify-center gap-1 rounded-xl p-2 text-center transition-all cursor-pointer border ${
                         isSelected
-                          ? 'border-[#C5A989] bg-[#F5F0E7] text-[#795C43] shadow-xs'
+                          ? 'border-[#C5A989] bg-[#F5F0E7] text-[#795C43] shadow-xs ring-1 ring-[#C5A989]/40'
                           : 'border-[#DED2C1] bg-[#F5F0E7]/80 text-[#352719] hover:bg-[#FAF8F3] hover:border-[#C5A989]/50'
                       }`}
                     >
@@ -413,7 +397,7 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
                 />
               </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
-              
+
               <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                 <span className="rounded-full bg-[#F5F0E7]/90 border border-[#C5A989]/40 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#795C43] backdrop-blur-md">
                   {product.badge}
@@ -434,7 +418,7 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
                 </div>
                 <Link
                   to={product.link}
-                  className="shrink-0 text-[10px] font-bold text-[#795C43] hover:text-white transition-colors inline-flex items-center gap-0.5"
+                  className="shrink-0 text-[10px] font-bold text-[#EED38A] hover:text-white transition-colors inline-flex items-center gap-0.5"
                 >
                   <span>Specs</span>
                   <ArrowRight className="h-2.5 w-2.5" />
@@ -516,19 +500,22 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
 
             {/* Custom Production Quote Bar */}
             <div className="rounded-2xl border border-[#DED2C1] bg-[#F5F0E7] p-3.5 sm:p-4">
-              <div className="flex items-center justify-between gap-3">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#756657] block">
-                    Custom Production Quote
+                    Custom Production Quote • {product.shortName}
                   </span>
-                  <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-2xl sm:text-3xl font-black text-[#795C43] tracking-tight">
+                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 mt-0.5">
+                    <span className="text-xl sm:text-2xl font-black text-[#795C43] tracking-tight">
                       Quote on Request
                     </span>
-                    <span className="text-[11px] font-semibold text-[#756657]">
+                    <span className="text-[11px] font-bold text-[#352719]">
                       • {quantity} {product.unit}
                     </span>
                   </div>
+                  <p className="text-[10.5px] font-semibold text-[#194431] mt-1 truncate">
+                    {option.name} • {volumeTierNote}
+                  </p>
                 </div>
 
                 <div className="text-right shrink-0 space-y-0.5">
@@ -574,7 +561,7 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
                 <span>Order on WhatsApp • Instant Prepress Confirmation</span>
               </a>
 
-              <div className="flex items-center justify-between text-xs font-bold text-[#756657] pt-0.5 px-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#756657] pt-0.5 px-1">
                 <Link
                   to={`/get-a-quote?category=${product.id}`}
                   className="inline-flex items-center gap-1 hover:text-[#795C43] transition-colors"
@@ -587,7 +574,7 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
                   className="inline-flex items-center gap-1 hover:text-[#795C43] transition-colors"
                 >
                   <ArrowRight className="h-3 w-3" />
-                  <span>Corporate RFQ &amp; Trade Credit →</span>
+                  <span>Compare RFQ →</span>
                 </Link>
               </div>
             </div>
@@ -652,7 +639,7 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
                     </div>
 
                     <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-                      <span className="text-[9px] font-black uppercase tracking-widest text-[#795C43]">
+                      <span className="text-[9px] font-black uppercase tracking-widest text-[#EED38A]">
                         {currentFinish.tag}
                       </span>
                       <h4 className="font-serif text-base sm:text-lg font-bold text-white mt-0.5 leading-snug">

@@ -54,7 +54,7 @@ const heroFeatures = [
   { label: 'Same-Day Express Dubai Delivery', icon: Zap },
   { label: 'German Heidelberg Color Accuracy', icon: ShieldCheck },
   { label: '600+ GSM Cotton & 24K Foil Finishes', icon: Award },
-  { label: 'Direct Pressroom (No Broker Markups)', icon: Users },
+  { label: 'Direct Pressroom (No Broker Markup)', icon: Users },
 ]
 
 const whyUs = [
@@ -186,41 +186,60 @@ export default function HomePage() {
       />
 
       {/* ========================================================================= */}
-      {/* 1. LUXURY MIDNIGHT NAVY & GOLD EDITORIAL HERO                 */}
+      {/* 1. PREMIUM EDITORIAL CHRISTMAS HERO (WARM BEIGE, EVERGREEN & GOLD)    */}
       {/* ========================================================================= */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#F5F0E7] via-[#FAF8F3] to-[#F5F0E7] text-[#352719] pt-8 sm:pt-12 lg:pt-14 pb-14 sm:pb-20">
-        {/* Subtle Ambient Radial Glows */}
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#F5F0E7] via-[#FAF8F3] to-[#F5F0E7] text-[#352719] pt-8 sm:pt-12 lg:pt-14 pb-16 sm:pb-24">
+        {/* Subtle Warm Festive & Atelier Ambient Radial Glows */}
         <div
           className="pointer-events-none hidden sm:block absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-[#795C43]/10 blur-[120px] -z-10"
           aria-hidden="true"
         />
+        <div
+          className="pointer-events-none hidden md:block absolute top-12 -right-24 h-[440px] w-[440px] rounded-full bg-[#EED38A]/22 blur-[110px] -z-10"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none hidden lg:block absolute -bottom-24 left-1/3 h-[340px] w-[340px] rounded-full bg-[#194431]/8 blur-[100px] -z-10"
+          aria-hidden="true"
+        />
+
         {/* ----- Christmas decoration (decorative only, non-interactive) ----- */}
-        {/* Everything here sits behind the hero content (z-0 vs the grid's z-10),
-            so it never covers the headline, CTAs or the quotation estimator. */}
+        {/* Framed cleanly around corners & margins (z-0 vs Container z-10)
+            so the typography, CTAs, and Instant Estimator stay unobstructed. */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
           {/* Gentle, GPU-friendly festive snowfall */}
-          <Snowfall count={16} tone="champagne" />
+          <Snowfall count={18} tone="champagne" />
 
-          {/* Large golden-lit Christmas tree as a soft backdrop behind the hero */}
-          <FestiveTree size={250} className="absolute top-0 left-1/2 -translate-x-1/2 opacity-95 hidden md:block" />
-
-          {/* Small lit tree in the lower-left corner */}
-          <FestiveTree size={92} className="absolute bottom-1 left-2 sm:left-4 opacity-95 hidden sm:block" />
-
-          {/* Premium red & gold gift boxes along the foot of the hero */}
-          <div className="absolute bottom-1 left-1/2 hidden -translate-x-1/2 items-end gap-2.5 sm:flex">
-            <GiftBox size={56} ribbon="#C9A24B" />
-            <GiftBox size={74} ribbon="#A6322C" />
-            <GiftBox size={50} ribbon="#C9A24B" />
-          </div>
-
-          {/* Pine sprays, hanging ornament & sparkles in the top corners */}
+          {/* Pine branches, crimson & gold glass ornaments in top corners */}
           <FestiveCorner className="-top-1 -left-2 hidden sm:block" />
           <FestiveCorner className="-top-1 -right-2 hidden sm:block" flip />
 
-          {/* Small attractive Santa standing beside the hero */}
-          <SantaClaus size={90} className="absolute bottom-1 right-6 rotate-[3deg] hidden lg:block" />
+          {/* Lower-left framing: realistic golden-lit Christmas tree + red & gold gift boxes */}
+          <div className="absolute bottom-0 left-1 sm:left-3 xl:left-6 hidden lg:flex items-end gap-1.5">
+            <FestiveTree size={148} className="opacity-95" />
+            <div className="flex items-end gap-1.5 -ml-3 pb-1">
+              <GiftBox size={54} variant="crimson-gold" />
+              <GiftBox size={42} variant="gold-crimson" />
+            </div>
+          </div>
+
+          {/* Subtle tablet lower-left festive tree + gift box (compact, clear of stacked card) */}
+          <div className="absolute bottom-0 left-2 hidden sm:flex lg:hidden items-end gap-1 opacity-90">
+            <FestiveTree size={105} />
+            <GiftBox size={42} variant="crimson-gold" className="-ml-2 pb-1" />
+          </div>
+
+          {/* Lower-right framing: warm lit tree, red & gold gifts, and attractive Santa Claus */}
+          <div className="absolute bottom-0 right-2 xl:right-6 hidden lg:flex items-end gap-1.5">
+            <div className="flex items-end gap-1.5 pb-1">
+              <GiftBox size={46} variant="gold-crimson" />
+              <GiftBox size={62} variant="crimson-gold" />
+            </div>
+            <SantaClaus size={92} className="-mx-2 pb-0.5 rotate-[2deg]" />
+            <FestiveTree size={172} className="opacity-95" />
+          </div>
         </div>
+
         <Container className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Headline & Value Proposition */}
           <motion.div
@@ -230,7 +249,7 @@ export default function HomePage() {
             className="lg:col-span-6 space-y-6"
           >
             {/* Top Small Atelier Eyebrow Pill */}
-            <div className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-2xl sm:rounded-full border border-[#DED2C1] bg-[#FAF8F3] px-3.5 sm:px-4 py-1.5 shadow-2xs backdrop-blur-md text-[#352719] max-w-full">
+            <div className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-2xl sm:rounded-full border border-[#DED2C1] bg-[#FAF8F3]/95 px-3.5 sm:px-4 py-1.5 shadow-2xs backdrop-blur-md text-[#352719] max-w-full ring-1 ring-[#D4AF65]/15">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -240,7 +259,7 @@ export default function HomePage() {
               </span>
               <span className="hidden sm:inline-block h-3 w-px bg-[#DED2C1]" />
               <span className="flex items-center gap-1 text-[10px] font-bold text-[#795C43] uppercase tracking-wider">
-                <Sparkles className="h-3 w-3 text-[#795C43] shrink-0" />
+                <Sparkles className="h-3 w-3 text-[#C9A24B] shrink-0" />
                 AL QUOZ ATELIER
               </span>
             </div>
@@ -251,7 +270,7 @@ export default function HomePage() {
               <span className="relative inline-block font-serif italic text-[#795C43] font-black">
                 Dubai &amp; Across the UAE
                 <span
-                  className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#795C43] via-[#795C43]/60 to-transparent"
+                  className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#795C43] via-[#C9A24B]/70 to-transparent"
                   aria-hidden="true"
                 />
               </span>
@@ -262,7 +281,7 @@ export default function HomePage() {
               Business cards, custom stickers, rubber stamps, and professional printing solutions tailored to your business. Request a quote directly on WhatsApp.
             </p>
 
-            {/* 4 Tactile Feature Pills */}
+            {/* 4 Tactile Feature Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               {heroFeatures.map((feat, idx) => {
                 const Icon = feat.icon
@@ -272,7 +291,7 @@ export default function HomePage() {
                     initial={{ opacity: 1, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + idx * 0.07, duration: 0.45 }}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#DED2C1] bg-[#FAF8F3] px-3.5 py-2.5 text-xs sm:text-[12.5px] font-semibold text-[#352719] shadow-2xs"
+                    className="flex items-center gap-2.5 rounded-xl border border-[#DED2C1] bg-[#FAF8F3]/95 hover:border-[#C5A989] px-3.5 py-2.5 text-xs sm:text-[12.5px] font-semibold text-[#352719] shadow-2xs transition-colors"
                   >
                     <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#795C43]/15 text-[#795C43] border border-[#DED2C1] shrink-0">
                       <Icon className="h-3.5 w-3.5 text-[#795C43]" />
@@ -282,7 +301,6 @@ export default function HomePage() {
                 )
               })}
             </div>
-
             {/* 3 Clear Conversion Calls to Action (Prompt Phase 3) */}
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-2">
               {/* CTA 1: Get a Free Quote */}

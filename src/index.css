@@ -634,8 +634,8 @@ body:has([dir="rtl"]),
 }
 
 .festive-light {
-  animation: onprint-tree-light 2.4s ease-in-out infinite;
-  will-change: opacity;
+  animation: onprint-tree-light 2.8s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 .festive-shimmer {
@@ -677,7 +677,7 @@ body:has([dir="rtl"]),
 @keyframes onprint-tree-light {
   0%,
   100% {
-    opacity: 0.4;
+    opacity: 0.45;
   }
   50% {
     opacity: 1;

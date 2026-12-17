@@ -646,14 +646,14 @@ export default function SiteHeader() {
               : 'h-16 sm:h-17 px-4 sm:px-6'
           } before:absolute before:inset-x-8 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:pointer-events-none`}
         >
-          {/* Festive Santa hat resting on the navbar / ONPRINT logo corner (decorative only) */}
+          {/* Festive Santa hat resting on the ONPRINT logo / navbar corner (decorative only) */}
           <SantaHat
-            size={46}
-            className="pointer-events-none absolute -left-3.5 -top-5 z-30 rotate-[-18deg] drop-shadow-[0_4px_7px_rgba(0,0,0,0.28)]"
+            size={44}
+            className="pointer-events-none absolute -left-1 sm:-left-2.5 -top-4 sm:-top-5 z-30 rotate-[-14deg] drop-shadow-[0_5px_9px_rgba(0,0,0,0.32)]"
           />
-          {/* Subtle Christmas accent along the base of the nav pill */}
+          {/* Subtle Christmas evergreen, crimson & champagne-gold accent along the capsule base */}
           <span
-            className="pointer-events-none absolute inset-x-8 -bottom-px h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#A6322C]/35 to-transparent"
+            className="pointer-events-none absolute inset-x-10 -bottom-px h-[2px] rounded-full bg-gradient-to-r from-[#194431]/0 via-[#D4AF65]/60 to-[#9E221D]/0"
             aria-hidden="true"
           />
           {/* --------------------------------------------------------------- */}

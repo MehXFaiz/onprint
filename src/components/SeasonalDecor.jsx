@@ -97,44 +97,60 @@ export function SparkleGlyph({ className = '', style }) {
 }
 
 const TONE_COLORS = {
-  champagne: '#CBAE86',
+  champagne: '#C8AE86',
   gold: '#C5A989',
-  silver: '#DED2C1',
+  silver: '#DDD1BF',
+  snow: '#FFFFFF',
 }
 
-/** Lightweight, GPU-accelerated falling snowflake layer. */
-export function Snowfall({ count = 20, tone = 'champagne', className = '' }) {
+/** Lightweight, GPU-accelerated falling snow particles & subtle snowflakes. */
+export function Snowfall({ count = 18, tone = 'champagne', className = '' }) {
   const color = TONE_COLORS[tone] || TONE_COLORS.champagne
   const flakes = SNOWFLAKES.slice(0, Math.max(0, Math.min(count, SNOWFLAKES.length)))
 
   return (
     <div className={`seasonal-snow ${className}`} aria-hidden="true">
-      {flakes.map((f, i) => (
-        <span
-          key={i}
-          className="seasonal-snow__track"
-          style={{
-            left: `${f.left}%`,
-            animationDuration: `${f.duration}s`,
-            animationDelay: `${f.delay}s`,
-          }}
-        >
+      {flakes.map((f, i) => {
+        const isDot = i % 3 !== 0
+        const dotSize = Math.max(3, Math.round(f.size * 0.36))
+        return (
           <span
-            className="seasonal-snow__flake"
+            key={i}
+            className="seasonal-snow__track"
             style={{
-              color,
-              opacity: f.opacity,
-              '--sway': `${f.sway}px`,
-              animationDuration: `${f.swayDuration}s`,
+              left: `${f.left}%`,
+              animationDuration: `${f.duration}s`,
               animationDelay: `${f.delay}s`,
             }}
           >
-            <SnowflakeGlyph
-              style={{ width: `${f.size}px`, height: `${f.size}px`, transform: `rotate(${f.rotate}deg)` }}
-            />
+            <span
+              className="seasonal-snow__flake"
+              style={{
+                color,
+                opacity: isDot ? Math.min(0.42, +(f.opacity * 1.35).toFixed(3)) : f.opacity,
+                '--sway': `${f.sway}px`,
+                animationDuration: `${f.swayDuration}s`,
+                animationDelay: `${f.delay}s`,
+              }}
+            >
+              {isDot ? (
+                <span
+                  className="block rounded-full bg-current"
+                  style={{
+                    width: `${dotSize}px`,
+                    height: `${dotSize}px`,
+                    boxShadow: '0 0 6px rgba(255,255,255,0.65)',
+                  }}
+                />
+              ) : (
+                <SnowflakeGlyph
+                  style={{ width: `${f.size}px`, height: `${f.size}px`, transform: `rotate(${f.rotate}deg)` }}
+                />
+              )}
+            </span>
           </span>
-        </span>
-      ))}
+        )
+      })}
     </div>
   )
 }

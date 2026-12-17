@@ -34,7 +34,8 @@ import InfiniteProductMarquee from '../../components/InfiniteProductMarquee'
 import HeroPrintEstimator from '../../components/HeroPrintEstimator'
 import SEOHead from '../../components/SEOHead'
 import { CornerMarks, CmykDots } from '../../components/PrintMarks'
-import { SantaClaus } from '../../components/ChristmasDecor'
+import { SantaClaus, FestiveTree, GiftBox, FestiveCorner } from '../../components/ChristmasDecor'
+import { Snowfall } from '../../components/SeasonalDecor'
 import { getProducts } from '../../services/products'
 import { getPublicBlogs } from '../../services/blog'
 import { trackViewHomepage, trackGetQuoteClick, trackWhatsAppClick } from '../../utils/analytics'
@@ -194,13 +195,31 @@ export default function HomePage() {
           aria-hidden="true"
         />
         {/* ----- Christmas decoration (decorative only, non-interactive) ----- */}
-        {/* Single Santa Claus character on the right side of the hero.
-            Anchored to the hero's bottom-right so he stands beside the estimator
-            without covering it (kept behind the card via a lower z-index). */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] hidden select-none lg:block" aria-hidden="true">
-          <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 xl:px-12">
-            <SantaClaus size={96} className="absolute bottom-0 right-0 rotate-[3deg] drop-shadow-[0_12px_20px_rgba(53,39,25,0.18)]" />
+        {/* Everything here sits behind the hero content (z-0 vs the grid's z-10),
+            so it never covers the headline, CTAs or the quotation estimator. */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+          {/* Gentle, GPU-friendly festive snowfall */}
+          <Snowfall count={16} tone="champagne" />
+
+          {/* Large golden-lit Christmas tree as a soft backdrop behind the hero */}
+          <FestiveTree size={250} className="absolute top-0 left-1/2 -translate-x-1/2 opacity-95 hidden md:block" />
+
+          {/* Small lit tree in the lower-left corner */}
+          <FestiveTree size={92} className="absolute bottom-1 left-2 sm:left-4 opacity-95 hidden sm:block" />
+
+          {/* Premium red & gold gift boxes along the foot of the hero */}
+          <div className="absolute bottom-1 left-1/2 hidden -translate-x-1/2 items-end gap-2.5 sm:flex">
+            <GiftBox size={56} ribbon="#C9A24B" />
+            <GiftBox size={74} ribbon="#A6322C" />
+            <GiftBox size={50} ribbon="#C9A24B" />
           </div>
+
+          {/* Pine sprays, hanging ornament & sparkles in the top corners */}
+          <FestiveCorner className="-top-1 -left-2 hidden sm:block" />
+          <FestiveCorner className="-top-1 -right-2 hidden sm:block" flip />
+
+          {/* Small attractive Santa standing beside the hero */}
+          <SantaClaus size={90} className="absolute bottom-1 right-6 rotate-[3deg] hidden lg:block" />
         </div>
         <Container className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Headline & Value Proposition */}

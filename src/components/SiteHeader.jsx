@@ -31,6 +31,7 @@ import {
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
 import WhatsAppIcon from './WhatsAppIcon'
+import { SantaHat } from './ChristmasDecor'
 import { trackGetQuoteClick, trackWhatsAppClick } from '../utils/analytics'
 import { getCategories } from '../services/categories'
 import { getProducts } from '../services/products'
@@ -645,6 +646,16 @@ export default function SiteHeader() {
               : 'h-16 sm:h-17 px-4 sm:px-6'
           } before:absolute before:inset-x-8 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:pointer-events-none`}
         >
+          {/* Festive Santa hat resting on the navbar / ONPRINT logo corner (decorative only) */}
+          <SantaHat
+            size={46}
+            className="pointer-events-none absolute -left-3.5 -top-5 z-30 rotate-[-18deg] drop-shadow-[0_4px_7px_rgba(0,0,0,0.28)]"
+          />
+          {/* Subtle Christmas accent along the base of the nav pill */}
+          <span
+            className="pointer-events-none absolute inset-x-8 -bottom-px h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#A6322C]/35 to-transparent"
+            aria-hidden="true"
+          />
           {/* --------------------------------------------------------------- */}
           {/* LEFT: BRAND LOGO                                                */}
           {/* --------------------------------------------------------------- */}

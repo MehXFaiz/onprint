@@ -22,6 +22,7 @@ function lazy(factory) {
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
 import GoogleAnalytics from './components/GoogleAnalytics'
+import SplashScreen from './components/SplashScreen'
 
 import HomePage from './pages/public/HomePage'
 
@@ -84,6 +85,7 @@ function SuspenseFallback() {
 function App() {
   return (
     <>
+      <SplashScreen />
       <GoogleAnalytics />
       <Suspense fallback={<SuspenseFallback />}>
         <Routes>

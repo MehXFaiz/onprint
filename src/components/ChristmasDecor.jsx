@@ -121,12 +121,12 @@ export function FestiveAnnouncementBanner({ className = '' }) {
       role="status"
     >
       <div className="festive-shimmer pointer-events-none absolute inset-0 opacity-[0.18]" aria-hidden="true" />
-      <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-2.5 px-4 py-2 text-center">
-        <StarGlyph className="hidden h-3.5 w-3.5 shrink-0 text-[#E4C87E] sm:block" />
+      <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center">
+        <span className="shrink-0 text-xs sm:text-sm" aria-hidden="true">🎄</span>
         <p className="text-[10.5px] font-semibold tracking-[0.05em] sm:text-xs">
           Christmas Season is Here! Make Your Brand Shine with Premium Printing.
         </p>
-        <StarGlyph className="hidden h-3.5 w-3.5 shrink-0 text-[#E4C87E] sm:block" />
+        <span className="shrink-0 text-xs sm:text-sm" aria-hidden="true">🎄</span>
       </div>
     </div>
   )

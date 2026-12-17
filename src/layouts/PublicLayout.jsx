@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import FloatingWhatsApp from '../components/FloatingWhatsApp'
 import MobileBottomActionBar from '../components/MobileBottomActionBar'
+import { FestiveAnnouncementBanner } from '../components/ChristmasDecor'
 
 export default function PublicLayout() {
   const { pathname } = useLocation()
@@ -23,6 +24,7 @@ export default function PublicLayout() {
       >
         Skip to main content
       </a>
+      <FestiveAnnouncementBanner className="relative z-50" />
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 w-full bg-[#F5F0E7] text-[#352719] pb-20 md:pb-0 focus:outline-none">
         <Outlet />

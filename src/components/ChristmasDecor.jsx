@@ -36,17 +36,6 @@ function starPoints(cx, cy, outer, inner) {
   return pts.join(' ')
 }
 
-/** Eight-point luxury topper star points. */
-function eightPointStar(cx, cy, major, minor, inner) {
-  const pts = []
-  for (let i = 0; i < 16; i += 1) {
-    const r = i % 4 === 0 ? major : i % 2 === 0 ? minor : inner
-    const a = (Math.PI / 8) * i - Math.PI / 2
-    pts.push(`${(cx + Math.cos(a) * r).toFixed(2)},${(cy + Math.sin(a) * r).toFixed(2)}`)
-  }
-  return pts.join(' ')
-}
-
 /** Six-arm snowflake path string. */
 function snowflakePath(cx, cy, r, branchLen) {
   const paths = []
@@ -214,213 +203,75 @@ export function ChristmasWreath({ className = '', size = 128, hang = true }) {
 }
 
 /* -------------------------------------------------------------------------
-   Realistic layered Nordmann Fir Christmas Tree with warm golden fairy lights
+   Photorealistic Nordmann Fir Christmas Tree with warm twinkling fairy lights
    ------------------------------------------------------------------------- */
-export function FestiveTree({ className = '', size = 180, showStar = true }) {
-  const uid = useUid('tr')
+const TREE_TWINKLES = [
+  { top: '6%', left: '50%', size: 18, delay: '0.1s' },
+  { top: '24%', left: '46%', size: 11, delay: '0.7s' },
+  { top: '34%', left: '56%', size: 12, delay: '1.3s' },
+  { top: '44%', left: '38%', size: 11, delay: '0.4s' },
+  { top: '50%', left: '61%', size: 12, delay: '1.6s' },
+  { top: '58%', left: '47%', size: 13, delay: '0.9s' },
+  { top: '64%', left: '33%', size: 11, delay: '1.9s' },
+  { top: '68%', left: '68%', size: 12, delay: '0.3s' },
+  { top: '74%', left: '53%', size: 12, delay: '1.2s' },
+]
 
-  // Warm golden LED fairy lights + subtle ruby/gold glass ornaments
-  const fairyLights = [
-    { x: 98, y: 48, r: 2.3, halo: 11, delay: '0.1s' },
-    { x: 86, y: 66, r: 2.1, halo: 10, delay: '0.7s' },
-    { x: 111, y: 70, r: 2.4, halo: 12, delay: '1.3s' },
-    { x: 75, y: 88, r: 2.2, halo: 11, delay: '0.4s' },
-    { x: 96, y: 94, r: 2.5, halo: 13, delay: '1.9s' },
-    { x: 119, y: 91, r: 2.1, halo: 10, delay: '0.9s' },
-    { x: 63, y: 114, r: 2.3, halo: 11, delay: '1.5s' },
-    { x: 86, y: 121, r: 2.4, halo: 12, delay: '0.2s' },
-    { x: 112, y: 123, r: 2.2, halo: 11, delay: '1.1s' },
-    { x: 133, y: 116, r: 2.3, halo: 11, delay: '2.1s' },
-    { x: 52, y: 143, r: 2.4, halo: 12, delay: '0.6s' },
-    { x: 77, y: 150, r: 2.5, halo: 13, delay: '1.7s' },
-    { x: 104, y: 149, r: 2.3, halo: 11, delay: '0.3s' },
-    { x: 130, y: 152, r: 2.5, halo: 13, delay: '1.2s' },
-    { x: 148, y: 144, r: 2.2, halo: 10, delay: '2.3s' },
-    { x: 43, y: 174, r: 2.4, halo: 12, delay: '1.0s' },
-    { x: 68, y: 182, r: 2.3, halo: 11, delay: '0.5s' },
-    { x: 95, y: 180, r: 2.5, halo: 13, delay: '1.8s' },
-    { x: 123, y: 183, r: 2.4, halo: 12, delay: '0.8s' },
-    { x: 152, y: 176, r: 2.3, halo: 11, delay: '1.4s' },
-    { x: 56, y: 204, r: 2.4, halo: 12, delay: '2.0s' },
-    { x: 86, y: 210, r: 2.3, halo: 11, delay: '0.35s' },
-    { x: 116, y: 209, r: 2.5, halo: 13, delay: '1.6s' },
-    { x: 144, y: 203, r: 2.3, halo: 11, delay: '0.95s' },
-  ]
-
-  const ornaments = [
-    { x: 90, y: 78, r: 4.1, type: 'gold' },
-    { x: 108, y: 106, r: 4.5, type: 'red' },
-    { x: 74, y: 131, r: 4.6, type: 'gold' },
-    { x: 124, y: 137, r: 4.4, type: 'red' },
-    { x: 60, y: 162, r: 4.8, type: 'red' },
-    { x: 98, y: 165, r: 5.0, type: 'gold' },
-    { x: 138, y: 167, r: 4.6, type: 'gold' },
-    { x: 76, y: 196, r: 5.1, type: 'gold' },
-    { x: 128, y: 196, r: 5.0, type: 'red' },
-  ]
-
+export function FestiveTree({ className = '', size, flip = false }) {
   return (
-    <svg
-      viewBox="0 0 200 256"
-      style={{ width: size }}
-      className={`h-auto ${className}`}
+    <div
+      className={`relative select-none ${flip ? '-scale-x-100' : ''} ${className}`}
+      style={size ? { width: size } : undefined}
       aria-hidden="true"
-      focusable="false"
     >
-      <defs>
-        <radialGradient id={`${uid}warmGlow`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FFE9A8" stopOpacity="0.95" />
-          <stop offset="40%" stopColor="#F5C76B" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#D4AF65" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={`${uid}starGlow`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FFF6D6" stopOpacity="0.9" />
-          <stop offset="45%" stopColor="#EED38A" stopOpacity="0.42" />
-          <stop offset="100%" stopColor="#C9A24B" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={`${uid}boughDark`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1A4532" />
-          <stop offset="100%" stopColor="#0C2419" />
-        </linearGradient>
-        <linearGradient id={`${uid}boughMid`} x1="0.1" y1="0" x2="0.9" y2="1">
-          <stop offset="0%" stopColor="#2A664B" />
-          <stop offset="55%" stopColor="#194431" />
-          <stop offset="100%" stopColor="#0E2B1E" />
-        </linearGradient>
-        <linearGradient id={`${uid}boughTip`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3B7F60" />
-          <stop offset="100%" stopColor="#1B4935" />
-        </linearGradient>
-        <linearGradient id={`${uid}pot`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#4A3221" />
-          <stop offset="45%" stopColor="#6E4B32" />
-          <stop offset="100%" stopColor="#2E1D12" />
-        </linearGradient>
-        <radialGradient id={`${uid}orbRed`} cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#F09E99" />
-          <stop offset="35%" stopColor={RED_LIGHT} />
-          <stop offset="100%" stopColor={RED_DARK} />
-        </radialGradient>
-        <radialGradient id={`${uid}orbGold`} cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#FFF8DF" />
-          <stop offset="40%" stopColor={GOLD_LIGHT} />
-          <stop offset="100%" stopColor={GOLD_DARK} />
-        </radialGradient>
-      </defs>
-
-      {/* Soft ambient ground shadow */}
-      <ellipse cx="100" cy="246" rx="52" ry="7.5" fill="#352719" opacity="0.14" />
-
-      {/* Turned wooden trunk & heritage planter pot */}
-      <rect x="93" y="210" width="14" height="18" fill="#462E1E" />
-      <path d="M81 224 L119 224 L114 244 C105 247 95 247 86 244 Z" fill={`url(#${uid}pot)`} />
-      <ellipse cx="100" cy="224" rx="19" ry="3.2" fill="#2A1B11" />
-      <rect x="82" y="227" width="36" height="2.4" rx="1.2" fill={GOLD} opacity="0.65" />
-
-      {/* Tier 7 (bottom wide boughs) */}
-      <path
-        d="M100 164 C78 175 48 186 24 205 C32 212 45 213 54 209 C62 218 76 218 85 213 C94 221 106 221 115 213 C124 218 138 218 146 209 C155 213 168 212 176 205 C152 186 122 175 100 164 Z"
-        fill={`url(#${uid}boughDark)`}
+      <img
+        src="/assets/seasonal/christmas-tree.png"
+        alt=""
+        width="580"
+        height="990"
+        loading="eager"
+        decoding="async"
+        className="block h-auto w-full drop-shadow-[0_14px_24px_rgba(38,26,16,0.18)]"
       />
-      <path
-        d="M100 158 C78 170 50 183 30 200 C40 206 52 206 60 202 C69 211 82 210 91 206 C97 212 103 212 109 206 C118 210 131 211 140 202 C148 206 160 206 170 200 C150 183 122 170 100 158 Z"
-        fill={`url(#${uid}boughMid)`}
-      />
-
-      {/* Tier 6 */}
-      <path
-        d="M100 138 C79 149 54 162 34 180 C42 186 54 186 62 182 C71 190 83 190 92 186 C97 192 103 192 108 186 C117 190 129 190 138 182 C146 186 158 186 166 180 C146 162 121 149 100 138 Z"
-        fill={`url(#${uid}boughDark)`}
-      />
-      <path
-        d="M100 133 C80 144 57 158 40 175 C49 180 60 180 68 176 C77 183 87 183 95 179 C98 183 102 183 105 179 C113 183 123 183 132 176 C140 180 151 180 160 175 C143 158 120 144 100 133 Z"
-        fill={`url(#${uid}boughMid)`}
-      />
-
-      {/* Tier 5 */}
-      <path
-        d="M100 112 C82 123 61 136 44 154 C52 159 63 159 71 155 C79 162 88 162 96 158 C99 162 101 162 104 158 C112 162 121 162 129 155 C137 159 148 159 156 154 C139 136 118 123 100 112 Z"
-        fill={`url(#${uid}boughDark)`}
-      />
-      <path
-        d="M100 108 C83 119 64 132 49 149 C57 154 67 153 75 149 C82 156 91 155 98 152 C99 154 101 154 102 152 C109 155 118 156 125 149 C133 153 143 154 151 149 C136 132 117 119 100 108 Z"
-        fill={`url(#${uid}boughTip)`}
-      />
-
-      {/* Tier 4 */}
-      <path
-        d="M100 86 C85 97 68 110 54 127 C62 132 72 131 80 128 C87 134 94 134 100 130 C106 134 113 134 120 128 C128 131 138 132 146 127 C132 110 115 97 100 86 Z"
-        fill={`url(#${uid}boughDark)`}
-      />
-      <path
-        d="M100 82 C86 93 71 106 59 122 C66 126 75 125 83 122 C90 128 96 127 100 124 C104 127 110 128 117 122 C125 125 134 126 141 122 C129 106 114 93 100 82 Z"
-        fill={`url(#${uid}boughMid)`}
-      />
-
-      {/* Tier 3 */}
-      <path
-        d="M100 62 C88 73 74 86 64 101 C72 105 81 104 88 101 C93 106 97 106 100 103 C103 106 107 106 112 101 C119 104 128 105 136 101 C126 86 112 73 100 62 Z"
-        fill={`url(#${uid}boughDark)`}
-      />
-      <path
-        d="M100 58 C89 69 77 82 69 96 C76 100 84 99 90 96 C94 100 98 100 100 98 C102 100 106 100 110 96 C116 99 124 100 131 96 C123 82 111 69 100 58 Z"
-        fill={`url(#${uid}boughTip)`}
-      />
-
-      {/* Tier 2 & Apex */}
-      <path
-        d="M100 40 C91 51 81 63 74 75 C81 79 88 78 94 75 C97 78 100 79 100 79 C100 79 103 78 106 75 C112 78 119 79 126 75 C119 63 109 51 100 40 Z"
-        fill={`url(#${uid}boughMid)`}
-      />
-      <path
-        d="M100 22 C94 34 87 46 82 56 C88 59 94 58 100 55 C106 58 112 59 118 56 C113 46 106 34 100 22 Z"
-        fill={`url(#${uid}boughTip)`}
-      />
-
-      {/* Delicate draped champagne-gold garland threads */}
-      <path
-        d="M84 58 Q100 69 116 60 M70 87 Q100 101 129 88 M58 116 Q100 133 142 118 M46 146 Q100 166 154 148 M36 177 Q100 200 164 179"
-        fill="none"
-        stroke={GOLD_LIGHT}
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-        strokeDasharray="1.8 3.2"
-        strokeLinecap="round"
-      />
-
-      {/* Subtle blown-glass ornaments */}
-      {ornaments.map((o, i) => (
-        <g key={i}>
-          <circle cx={o.x} cy={o.y} r={o.r} fill={`url(#${uid}${o.type === 'red' ? 'orbRed' : 'orbGold'})`} />
-          <ellipse
-            cx={o.x - o.r * 0.28}
-            cy={o.y - o.r * 0.28}
-            rx={o.r * 0.28}
-            ry={o.r * 0.18}
-            fill="#FFFFFF"
-            opacity="0.72"
-            transform={`rotate(-30 ${o.x - o.r * 0.28} ${o.y - o.r * 0.28})`}
-          />
-        </g>
+      {/* Gentle warm-gold fairy-light shimmer overlay */}
+      {TREE_TWINKLES.map((t, i) => (
+        <span
+          key={i}
+          className="festive-light pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{
+            top: t.top,
+            left: t.left,
+            width: t.size,
+            height: t.size,
+            animationDelay: t.delay,
+            background: 'radial-gradient(circle, rgba(255,247,214,0.85) 0%, rgba(238,211,138,0.35) 45%, rgba(212,175,101,0) 75%)',
+          }}
+        />
       ))}
+    </div>
+  )
+}
 
-      {/* Warm golden fairy lights with soft halos */}
-      {fairyLights.map((l, i) => (
-        <g key={i} className="festive-light" style={{ animationDelay: l.delay }}>
-          <circle cx={l.x} cy={l.y} r={l.halo} fill={`url(#${uid}warmGlow)`} />
-          <circle cx={l.x} cy={l.y} r={l.r} fill="#FFF7DF" />
-        </g>
-      ))}
-
-      {/* Sculpted champagne-gold star topper */}
-      {showStar && (
-        <g>
-          <circle cx="100" cy="18" r="18" fill={`url(#${uid}starGlow)`} />
-          <polygon points={eightPointStar(100, 18, 12.5, 7.2, 3.2)} fill={GOLD_LIGHT} stroke={GOLD} strokeWidth="0.6" />
-          <circle cx="100" cy="18" r="2.6" fill="#FFFDF5" />
-        </g>
-      )}
-    </svg>
+/* -------------------------------------------------------------------------
+   Photorealistic Luxury Red & Gold Gift Box Cluster
+   ------------------------------------------------------------------------- */
+export function FestiveGiftCluster({ className = '', size, flip = false }) {
+  return (
+    <div
+      className={`relative select-none ${flip ? '-scale-x-100' : ''} ${className}`}
+      style={size ? { width: size } : undefined}
+      aria-hidden="true"
+    >
+      <img
+        src="/assets/seasonal/christmas-gifts.png"
+        alt=""
+        width="460"
+        height="295"
+        loading="eager"
+        decoding="async"
+        className="block h-auto w-full drop-shadow-[0_10px_14px_rgba(38,26,16,0.2)]"
+      />
+    </div>
   )
 }
 

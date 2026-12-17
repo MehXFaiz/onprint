@@ -34,7 +34,7 @@ import InfiniteProductMarquee from '../../components/InfiniteProductMarquee'
 import HeroPrintEstimator from '../../components/HeroPrintEstimator'
 import SEOHead from '../../components/SEOHead'
 import { CornerMarks, CmykDots } from '../../components/PrintMarks'
-import { FestiveTree, GiftBox, FestiveCorner } from '../../components/ChristmasDecor'
+import { FestiveTree, FestiveGiftCluster, FestiveCorner } from '../../components/ChristmasDecor'
 import { Snowfall } from '../../components/SeasonalDecor'
 import { getProducts } from '../../services/products'
 import { getPublicBlogs } from '../../services/blog'
@@ -215,27 +215,21 @@ export default function HomePage() {
           <FestiveCorner className="-top-1 -right-2 hidden sm:block" flip />
 
           {/* Lower-left framing: realistic golden-lit Christmas tree + red & gold gift boxes */}
-          <div className="absolute bottom-0 left-1 sm:left-3 xl:left-6 hidden lg:flex items-end gap-1.5">
-            <FestiveTree size={148} className="opacity-95" />
-            <div className="flex items-end gap-1.5 -ml-3 pb-1">
-              <GiftBox size={54} variant="crimson-gold" />
-              <GiftBox size={42} variant="gold-crimson" />
-            </div>
+          <div className="absolute bottom-0 left-1 sm:left-2 xl:left-4 hidden lg:flex items-end">
+            <FestiveTree className="w-[140px] xl:w-[205px] 2xl:w-[245px] opacity-95" />
+            <FestiveGiftCluster className="-ml-5 xl:-ml-7 pb-0.5 w-[92px] xl:w-[125px] 2xl:w-[145px]" />
           </div>
 
-          {/* Subtle tablet lower-left festive tree + gift box (compact, clear of stacked card) */}
-          <div className="absolute bottom-0 left-2 hidden sm:flex lg:hidden items-end gap-1 opacity-90">
-            <FestiveTree size={105} />
-            <GiftBox size={42} variant="crimson-gold" className="-ml-2 pb-1" />
+          {/* Subtle tablet lower-left festive tree + gift boxes */}
+          <div className="absolute bottom-0 left-2 hidden sm:flex lg:hidden items-end opacity-95">
+            <FestiveTree className="w-[115px]" />
+            <FestiveGiftCluster className="-ml-4 pb-0.5 w-[78px]" />
           </div>
 
-          {/* Lower-right framing: warm lit tree and red & gold gifts */}
-          <div className="absolute bottom-0 right-2 xl:right-6 hidden lg:flex items-end gap-1.5">
-            <div className="flex items-end gap-1.5 pb-1">
-              <GiftBox size={46} variant="gold-crimson" />
-              <GiftBox size={62} variant="crimson-gold" />
-            </div>
-            <FestiveTree size={172} className="opacity-95" />
+          {/* Lower-right framing: warm lit tree and red & gold gift boxes */}
+          <div className="absolute bottom-0 right-1 sm:right-2 xl:right-4 hidden lg:flex items-end">
+            <FestiveGiftCluster flip className="-mr-5 xl:-mr-7 pb-0.5 w-[96px] xl:w-[132px] 2xl:w-[155px]" />
+            <FestiveTree flip className="w-[155px] xl:w-[225px] 2xl:w-[270px] opacity-95" />
           </div>
         </div>
 

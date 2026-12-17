@@ -36,6 +36,7 @@ import Breadcrumbs from '../../components/Breadcrumbs'
 import SEOHead from '../../components/SEOHead'
 import Reveal from '../../components/Reveal'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
+import { Snowfall, WinterSparkles } from '../../components/SeasonalDecor'
 import {
   formatStickerInquiry,
   getStickerWhatsAppUrl,
@@ -581,7 +582,10 @@ export default function StickersLandingPage() {
 
       {/* Hero Section: Section 2 Optimization */}
       <section className="relative overflow-hidden pt-8 pb-14 sm:py-20 border-b border-[#DED2C1] bg-radial-at-t from-[#FAF8F3] to-[#F5F0E7]">
-        <Container>
+        {/* Gentle Seasonal Winter Atmosphere (decorative, brand-safe) */}
+        <Snowfall count={18} />
+        <WinterSparkles className="hidden sm:block" />
+        <Container className="relative z-10">
           <Breadcrumbs items={breadcrumbsList} />
 
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

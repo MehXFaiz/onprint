@@ -34,6 +34,7 @@ import InfiniteProductMarquee from '../../components/InfiniteProductMarquee'
 import HeroPrintEstimator from '../../components/HeroPrintEstimator'
 import SEOHead from '../../components/SEOHead'
 import { CornerMarks, CmykDots } from '../../components/PrintMarks'
+import { Snowfall, WinterSparkles, FestiveSnowflakeAccent } from '../../components/SeasonalDecor'
 import { getProducts } from '../../services/products'
 import { getPublicBlogs } from '../../services/blog'
 import { trackViewHomepage, trackGetQuoteClick, trackWhatsAppClick } from '../../utils/analytics'
@@ -192,6 +193,9 @@ export default function HomePage() {
           className="pointer-events-none hidden sm:block absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-[#795C43]/10 blur-[120px] -z-10"
           aria-hidden="true"
         />
+        {/* Gentle Seasonal Winter Atmosphere (decorative, brand-safe) */}
+        <Snowfall count={22} />
+        <WinterSparkles className="hidden sm:block" />
         <Container className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Headline & Value Proposition */}
           <motion.div
@@ -356,6 +360,8 @@ export default function HomePage() {
               <div className="rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] text-[#352719] group h-full flex flex-col justify-between overflow-hidden p-5 shadow-xs hover:border-[#C5A989] hover:shadow-xl transition-all duration-300 card-hover-lift hover-shimmer">
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDE3D5] mb-4 border border-[#DED2C1]">
+                    {/* Subtle winter accent (decorative) */}
+                    <FestiveSnowflakeAccent className="absolute top-2.5 right-2.5 z-10 text-[#795C43]/45" size={16} />
                     <picture>
                       <source
                         type="image/webp"
@@ -791,6 +797,8 @@ export default function HomePage() {
               <div className="rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] text-[#352719] group h-full flex flex-col justify-between overflow-hidden p-5 shadow-xs hover:border-[#C5A989] hover:shadow-xl transition-all duration-300 card-hover-lift hover-shimmer">
                 <div>
                   <Link to="/categories/stickers-labels-printing" className="block relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDE3D5] mb-4 border border-[#DED2C1]">
+                    {/* Subtle winter accent (decorative) */}
+                    <FestiveSnowflakeAccent className="absolute top-2.5 right-2.5 z-10 text-[#795C43]/45" size={16} />
                     <picture>
                       <source
                         type="image/webp"

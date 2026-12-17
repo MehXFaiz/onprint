@@ -34,16 +34,7 @@ import InfiniteProductMarquee from '../../components/InfiniteProductMarquee'
 import HeroPrintEstimator from '../../components/HeroPrintEstimator'
 import SEOHead from '../../components/SEOHead'
 import { CornerMarks, CmykDots } from '../../components/PrintMarks'
-import { Snowfall, WinterSparkles, FestiveSnowflakeAccent } from '../../components/SeasonalDecor'
-import {
-  ChristmasWreath,
-  FestiveTree,
-  GiftBox,
-  HangingOrnament,
-  FestiveCorner,
-  RibbonBow,
-  GiftPackagingScene,
-} from '../../components/ChristmasDecor'
+import { SantaClaus } from '../../components/ChristmasDecor'
 import { getProducts } from '../../services/products'
 import { getPublicBlogs } from '../../services/blog'
 import { trackViewHomepage, trackGetQuoteClick, trackWhatsAppClick } from '../../utils/analytics'
@@ -184,8 +175,6 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#F5F0E7] text-[#352719]">
-      {/* Gentle Christmas snowfall across the entire homepage (decorative, non-interactive) */}
-      <Snowfall count={30} className="seasonal-snow--page" />
       {/* SEO Head Management & Structured Data */}
       <SEOHead
         title="Premium Printing Solutions Dubai & UAE | ONPRINT"
@@ -204,30 +193,9 @@ export default function HomePage() {
           className="pointer-events-none hidden sm:block absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-[#795C43]/10 blur-[120px] -z-10"
           aria-hidden="true"
         />
-        {/* Gentle Seasonal Winter Atmosphere (decorative, brand-safe) */}
-        <WinterSparkles className="hidden sm:block" />
-
-        {/* ----- Festive Christmas decor (decorative only, non-interactive) ----- */}
-        {/* Hanging Christmas wreath, top-right of the hero */}
-        <ChristmasWreath
-          size={82}
-          className="pointer-events-none absolute -top-3 right-1 z-20 hidden select-none sm:right-4 md:block lg:right-8"
-        />
-        {/* Tasteful Santa-hat bauble hanging beside the wreath (never on the logo) */}
-        <HangingOrnament
-          size={40}
-          withHat
-          color="#A6322C"
-          className="pointer-events-none absolute -top-2 right-24 z-20 hidden select-none sm:right-28 lg:flex lg:right-36"
-        />
-        {/* Small Christmas trees with decorative lights in the corners */}
-        <FestiveTree size={70} className="pointer-events-none absolute bottom-2 left-2 z-20 hidden select-none lg:block" />
-        <FestiveTree size={54} showStar={false} className="pointer-events-none absolute bottom-3 left-24 z-20 hidden select-none xl:block" />
-        {/* Realistic gift boxes with red ribbons near the hero banner */}
-        <div className="pointer-events-none absolute bottom-2 right-4 z-20 hidden select-none items-end gap-1.5 sm:right-8 lg:flex">
-          <GiftBox size={64} className="festive-float" />
-          <GiftBox size={48} ribbon="#1F4D3A" className="festive-float [animation-delay:1.1s]" />
-        </div>
+        {/* ----- Christmas decoration (decorative only, non-interactive) ----- */}
+        {/* Single Santa Claus character beside the hero headline */}
+        <SantaClaus size={96} className="pointer-events-none absolute bottom-0 left-2 z-20 hidden select-none lg:block" />
         <Container className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Headline & Value Proposition */}
           <motion.div
@@ -361,9 +329,6 @@ export default function HomePage() {
       {/* 2. CORE DUBAI PRINTING SERVICES (4 TACTILE BENTO DISCIPLINES)             */}
       {/* ========================================================================= */}
       <section className="relative overflow-hidden bg-[#EDE3D5] py-16 sm:py-24 text-[#352719]">
-        {/* Festive corner decorations (decorative only) */}
-        <FestiveCorner className="-bottom-2 left-0 hidden lg:block" />
-        <FestiveCorner flip className="-bottom-2 right-0 hidden lg:block" />
         <Container>
           <Reveal>
             <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pb-6 mb-10 border-b border-[#DED2C1]">
@@ -395,10 +360,6 @@ export default function HomePage() {
               <div className="rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] text-[#352719] group h-full flex flex-col justify-between overflow-hidden p-5 shadow-xs hover:border-[#C5A989] hover:shadow-xl transition-all duration-300 card-hover-lift hover-shimmer">
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDE3D5] mb-4 border border-[#DED2C1]">
-                    {/* Subtle winter accent (decorative) */}
-                    <FestiveSnowflakeAccent className="absolute top-2.5 right-2.5 z-10 text-[#795C43]/45" size={16} />
-                    {/* Subtle festive ribbon accent (decorative) */}
-                    <RibbonBow size={30} className="pointer-events-none absolute bottom-2 left-2 z-10 drop-shadow-sm" />
                     <picture>
                       <source
                         type="image/webp"
@@ -834,10 +795,6 @@ export default function HomePage() {
               <div className="rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] text-[#352719] group h-full flex flex-col justify-between overflow-hidden p-5 shadow-xs hover:border-[#C5A989] hover:shadow-xl transition-all duration-300 card-hover-lift hover-shimmer">
                 <div>
                   <Link to="/categories/stickers-labels-printing" className="block relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EDE3D5] mb-4 border border-[#DED2C1]">
-                    {/* Subtle winter accent (decorative) */}
-                    <FestiveSnowflakeAccent className="absolute top-2.5 right-2.5 z-10 text-[#795C43]/45" size={16} />
-                    {/* Subtle festive ribbon accent (decorative) */}
-                    <RibbonBow size={30} className="pointer-events-none absolute bottom-2 left-2 z-10 drop-shadow-sm" />
                     <picture>
                       <source
                         type="image/webp"
@@ -1283,9 +1240,6 @@ export default function HomePage() {
       {/* ========================================================================= */}
       <section className="bg-[#F5F0E7] py-16 sm:py-24 border-t border-[#DED2C1] text-[#352719] relative overflow-hidden">
         <div className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#795C43]/10 blur-3xl -z-10" aria-hidden="true" />
-        {/* Festive corner decorations (decorative only) */}
-        <FestiveCorner className="-bottom-2 left-0 hidden lg:block" />
-        <FestiveCorner flip className="-bottom-2 right-0 hidden lg:block" />
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-black uppercase tracking-wider text-[#795C43]">
@@ -1431,11 +1385,6 @@ export default function HomePage() {
       <section className="bg-[#EDE3D5] py-16 sm:py-20 text-[#352719] relative overflow-hidden">
         <div className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-[#795C43]/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#795C43]/10 blur-3xl" />
-
-        {/* Christmas gift-packaging visual featuring business cards & branded stickers */}
-        <GiftPackagingScene className="pointer-events-none absolute bottom-3 left-3 z-0 hidden w-[210px] select-none xl:block" />
-        {/* Small Christmas tree with decorative lights in the corner */}
-        <FestiveTree size={66} className="pointer-events-none absolute bottom-2 right-2 z-0 hidden select-none lg:block" />
 
         <Container className="relative z-10 flex flex-col items-center gap-6 text-center max-w-4xl">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#C5A989] bg-[#795C43]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#795C43]">

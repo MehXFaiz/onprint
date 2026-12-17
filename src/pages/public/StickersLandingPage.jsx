@@ -35,9 +35,9 @@ import Button from '../../components/Button'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import SEOHead from '../../components/SEOHead'
 import Reveal from '../../components/Reveal'
+
+
 import WhatsAppIcon from '../../components/WhatsAppIcon'
-import { Snowfall, WinterSparkles } from '../../components/SeasonalDecor'
-import { ChristmasWreath, FestiveTree, GiftBox } from '../../components/ChristmasDecor'
 import {
   formatStickerInquiry,
   getStickerWhatsAppUrl,
@@ -583,16 +583,12 @@ export default function StickersLandingPage() {
 
       {/* Hero Section: Section 2 Optimization */}
       <section className="relative overflow-hidden pt-8 pb-14 sm:py-20 border-b border-[#DED2C1] bg-radial-at-t from-[#FAF8F3] to-[#F5F0E7]">
-        {/* Gentle Seasonal Winter Atmosphere (decorative, brand-safe) */}
-        <Snowfall count={18} />
-        <WinterSparkles className="hidden sm:block" />
-        {/* Festive Christmas decor (decorative only) */}
-        <ChristmasWreath size={78} className="pointer-events-none absolute -top-4 right-3 z-20 hidden select-none sm:right-6 md:block" />
-        <FestiveTree size={60} className="pointer-events-none absolute bottom-3 left-4 z-20 hidden select-none lg:block" />
-        <div className="pointer-events-none absolute bottom-2 right-6 z-20 hidden select-none items-end gap-1.5 lg:flex">
-          <GiftBox size={52} />
-          <GiftBox size={40} ribbon="#1F4D3A" />
-        </div>
+
+
+
+
+
+
         <Container className="relative z-10">
           <Breadcrumbs items={breadcrumbsList} />
 

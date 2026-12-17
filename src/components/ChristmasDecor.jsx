@@ -414,6 +414,108 @@ export function RibbonBow({ className = '', size = 26, color = RED }) {
 }
 
 /* -------------------------------------------------------------------------
+   Tasteful standing Santa Claus figure (decorative, premium — not cartoonish)
+   ------------------------------------------------------------------------- */
+export function SantaClaus({ className = '', size = 96 }) {
+  const uid = useUid('sc')
+  const coat = `url(#${uid}coat)`
+  const fur = `url(#${uid}fur)`
+  return (
+    <svg viewBox="0 0 120 150" style={{ width: size }} className={`h-auto ${className}`} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${uid}coat`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={RED_LIGHT} />
+          <stop offset="52%" stopColor={RED} />
+          <stop offset="100%" stopColor={RED_DARK} />
+        </linearGradient>
+        <linearGradient id={`${uid}fur`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E7DCC8" />
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="60" cy="145" rx="34" ry="5.5" fill="#352719" opacity="0.12" />
+
+      {/* boots + legs */}
+      <rect x="48" y="112" width="10" height="22" rx="4" fill={RED_DARK} />
+      <rect x="62" y="112" width="10" height="22" rx="4" fill={RED_DARK} />
+      <rect x="43" y="128" width="21" height="14" rx="4" fill="#2A2118" />
+      <rect x="56" y="128" width="21" height="14" rx="4" fill="#2A2118" />
+
+      {/* arms + mittens */}
+      <path d="M34 72 C22 80 19 92 24 106 L36 103 C32 92 34 82 40 76 Z" fill={coat} />
+      <path d="M86 72 C98 80 101 92 96 106 L84 103 C88 92 86 82 80 76 Z" fill={coat} />
+      <circle cx="27" cy="112" r="7.5" fill="#2A2118" />
+      <circle cx="93" cy="112" r="7.5" fill="#2A2118" />
+      <rect x="20" y="101" width="14" height="8" rx="4" fill={fur} />
+      <rect x="86" y="101" width="14" height="8" rx="4" fill={fur} />
+
+      {/* coat body + white trim */}
+      <path d="M60 60 C40 60 34 74 32 96 L31 120 C40 126 80 126 89 120 L88 96 C86 74 80 60 60 60 Z" fill={coat} />
+      <path d="M60 61 C55 71 55 108 56 122 L64 122 C65 108 65 71 60 61 Z" fill={fur} />
+      <path d="M31 116 C40 123 80 123 89 116 L89 122 C80 128 40 128 31 122 Z" fill={fur} />
+
+      {/* belt + gold buckle */}
+      <rect x="32" y="92" width="56" height="9" rx="2.5" fill="#2A2118" />
+      <rect x="52" y="90.5" width="16" height="12" rx="2.5" fill="none" stroke={GOLD} strokeWidth="2.4" />
+      <rect x="57" y="94.5" width="6" height="4.5" rx="1.2" fill={GOLD_LIGHT} />
+
+      {/* beard + face */}
+      <path d="M60 22 C42 22 33 36 35 52 C36 64 47 76 60 76 C73 76 84 64 85 52 C87 36 78 22 60 22 Z" fill={fur} />
+      <circle cx="60" cy="36" r="13" fill="#E8B98F" />
+      <circle cx="55" cy="36" r="1.9" fill="#2A2118" />
+      <circle cx="65" cy="36" r="1.9" fill="#2A2118" />
+      <path d="M52 31 Q55 29 58 31" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M62 31 Q65 29 68 31" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="50" cy="41" r="3" fill="#D98C6A" opacity="0.5" />
+      <circle cx="70" cy="41" r="3" fill="#D98C6A" opacity="0.5" />
+      <circle cx="60" cy="41" r="2.4" fill="#C97A57" />
+      <path d="M60 45 C55 41 48 43 46 47 C50 50 56 49 60 46 C64 49 70 50 74 47 C72 43 65 41 60 45 Z" fill="#FFFFFF" />
+
+      {/* Santa hat */}
+      <path d="M44 26 C48 6 72 3 82 13 C87 18 84 24 90 25 C82 31 52 31 44 26 Z" fill={coat} />
+      <rect x="42" y="22" width="39" height="8" rx="4" fill={fur} />
+      <circle cx="90" cy="22" r="5.5" fill={fur} />
+    </svg>
+  )
+}
+
+/* -------------------------------------------------------------------------
+   Small standalone Santa hat (corner accent — e.g. the quotation estimator).
+   Traditional red fabric, soft white fur trim and a small pom-pom.
+   ------------------------------------------------------------------------- */
+export function SantaHat({ className = '', size = 54 }) {
+  const uid = useUid('sh')
+  return (
+    <svg viewBox="0 0 90 72" style={{ width: size }} className={`h-auto ${className}`} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${uid}f`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={RED_LIGHT} />
+          <stop offset="52%" stopColor={RED} />
+          <stop offset="100%" stopColor={RED_DARK} />
+        </linearGradient>
+        <linearGradient id={`${uid}w`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E9DFCC" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="42" cy="66" rx="30" ry="4.5" fill="#352719" opacity="0.10" />
+      {/* red fabric cone */}
+      <path d="M13 54 C18 26 35 9 48 14 C60 19 56 32 69 38 C56 46 31 52 13 54 Z" fill={`url(#${uid}f)`} />
+      {/* fold highlight */}
+      <path d="M26 21 C31 27 39 32 52 36" fill="none" stroke={RED_DARK} strokeOpacity="0.22" strokeWidth="1.6" strokeLinecap="round" />
+      {/* white fur brim */}
+      <path d="M8 57 C28 49 53 48 77 54 C57 65 26 66 8 57 Z" fill={`url(#${uid}w)`} />
+      <ellipse cx="9" cy="56" rx="6.5" ry="5.5" fill={`url(#${uid}w)`} />
+      <ellipse cx="76" cy="53" rx="6" ry="5" fill={`url(#${uid}w)`} />
+      {/* pom-pom */}
+      <circle cx="77" cy="42" r="9.5" fill={`url(#${uid}w)`} />
+      <circle cx="74" cy="39" r="3.2" fill="#FFFFFF" opacity="0.85" />
+    </svg>
+  )
+}
+
+/* -------------------------------------------------------------------------
    Gift-packaging showcase visual (gift box + business card + sticker)
    ------------------------------------------------------------------------- */
 export function GiftPackagingScene({ className = '' }) {

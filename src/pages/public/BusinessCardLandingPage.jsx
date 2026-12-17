@@ -49,8 +49,6 @@ import SEOHead from '../../components/SEOHead'
 import Reveal from '../../components/Reveal'
 import WhatsAppIcon from '../../components/WhatsAppIcon'
 import { CornerMarks, CmykDots } from '../../components/PrintMarks'
-import { Snowfall, WinterSparkles } from '../../components/SeasonalDecor'
-import { ChristmasWreath } from '../../components/ChristmasDecor'
 import {
   trackGetQuoteClick,
   trackProductInquiry,
@@ -857,12 +855,6 @@ export default function BusinessCardLandingPage({ pageKey: propKey }) {
         <section className="mt-4 overflow-hidden rounded-3xl border border-[#DED2C1] bg-[#F5F0E7] text-[#352719] p-6 sm:p-10 lg:p-12 shadow-2xl relative">
           <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#795C43]/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-[#795C43]/10 blur-3xl" />
-
-          {/* Gentle Seasonal Winter Atmosphere (decorative, brand-safe) */}
-          <Snowfall count={18} />
-          <WinterSparkles className="hidden sm:block" />
-          {/* Festive Christmas decor (decorative only) */}
-          <ChristmasWreath size={72} className="pointer-events-none absolute -top-4 right-2 z-20 hidden select-none sm:right-4 md:block" />
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 relative z-10">
             {/* Left Column: Commercial SEO Copy & Value Proposition */}

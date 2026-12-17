@@ -21,6 +21,7 @@ import {
 import WhatsAppIcon from './WhatsAppIcon'
 import { trackWhatsAppClick } from '../utils/analytics'
 import { getServiceWhatsAppUrl, WHATSAPP_PHONE, getWhatsAppUrl } from '../utils/whatsapp'
+import { SantaHat } from './ChristmasDecor'
 
 const ESTIMATOR_PRODUCTS = [
   {
@@ -309,6 +310,11 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
     <div className="relative w-full max-w-[590px] mx-auto min-w-0">
       {/* Outer Elevated Luxury Card Container */}
       <div className="relative rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] shadow-2xl text-[#352719] p-4 sm:p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C5A989] hover:shadow-[0_24px_50px_-12px_rgba(121, 92, 67, 0.1)]">
+        {/* Small Santa hat resting on the top-right corner (decorative only) */}
+        <SantaHat
+          size={54}
+          className="pointer-events-none absolute -right-4 -top-6 z-20 rotate-[10deg] select-none drop-shadow-[0_4px_6px_rgba(53,39,25,0.16)]"
+        />
         {/* Top Mode Navigation Switcher Tabs */}
         <div className="mb-4 flex items-center justify-between gap-1.5 rounded-2xl border border-[#DED2C1] bg-[#F5F0E7] p-1.5 shadow-xs">
           <div className="flex items-center gap-1 w-full sm:w-auto">

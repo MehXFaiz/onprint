@@ -194,8 +194,14 @@ export default function HomePage() {
           aria-hidden="true"
         />
         {/* ----- Christmas decoration (decorative only, non-interactive) ----- */}
-        {/* Single Santa Claus character beside the hero headline */}
-        <SantaClaus size={96} className="pointer-events-none absolute bottom-0 left-2 z-20 hidden select-none lg:block" />
+        {/* Single Santa Claus character on the right side of the hero.
+            Anchored to the hero's bottom-right so he stands beside the estimator
+            without covering it (kept behind the card via a lower z-index). */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] hidden select-none lg:block" aria-hidden="true">
+          <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 xl:px-12">
+            <SantaClaus size={96} className="absolute bottom-0 right-0 rotate-[3deg] drop-shadow-[0_12px_20px_rgba(53,39,25,0.18)]" />
+          </div>
+        </div>
         <Container className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Headline & Value Proposition */}
           <motion.div

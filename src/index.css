@@ -564,3 +564,142 @@ body:has([dir="rtl"]),
     opacity: var(--twinkle-min, 0.28) !important;
   }
 }
+
+/* =========================================================================
+   FESTIVE CHRISTMAS DECOR (fairy lights, garlands, ornaments, gifts)
+   Traditional red / green / gold are used strictly as small accents.
+   Motion is limited to soft, GPU-friendly transforms & opacity.
+   ========================================================================= */
+
+.fairy-lights {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Page-wide gentle snowfall (homepage) */
+.seasonal-snow--page {
+  position: fixed;
+  z-index: 30;
+}
+
+.fairy-lights__wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fairy-lights__bulb {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -1px;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 6px 1.5px currentColor, 0 0 14px 3px currentColor;
+  animation: onprint-bulb 2.8s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes onprint-bulb {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.festive-sway {
+  transform-origin: top center;
+  animation: onprint-sway-soft 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.festive-hang {
+  transform-origin: top center;
+  animation: onprint-hang-sway 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.festive-float {
+  animation: onprint-float-soft 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.festive-light {
+  animation: onprint-tree-light 2.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.festive-shimmer {
+  background: linear-gradient(100deg, transparent 22%, rgba(244, 228, 190, 0.55) 50%, transparent 78%);
+  background-size: 220% 100%;
+  animation: onprint-shimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes onprint-sway-soft {
+  0%,
+  100% {
+    transform: rotate(-2.1deg);
+  }
+  50% {
+    transform: rotate(2.1deg);
+  }
+}
+
+@keyframes onprint-hang-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes onprint-float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes onprint-tree-light {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes onprint-shimmer {
+  0% {
+    background-position: -160% 0;
+  }
+  100% {
+    background-position: 260% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-lights__bulb,
+  .festive-sway,
+  .festive-hang,
+  .festive-float,
+  .festive-light,
+  .festive-shimmer {
+    animation: none !important;
+  }
+}

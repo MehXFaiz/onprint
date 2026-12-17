@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import FloatingWhatsApp from '../components/FloatingWhatsApp'
 import MobileBottomActionBar from '../components/MobileBottomActionBar'
+import { FairyLightsBar, FestiveAnnouncementBanner } from '../components/ChristmasDecor'
 
 export default function PublicLayout() {
   const { pathname } = useLocation()
@@ -23,6 +24,14 @@ export default function PublicLayout() {
       >
         Skip to main content
       </a>
+      {/* Warm Christmas fairy lights + festive announcement along the very top border */}
+      <div className="relative z-40">
+        <FairyLightsBar
+          height={24}
+          className="bg-gradient-to-r from-[#173F2F] via-[#2C6349] to-[#173F2F]"
+        />
+        <FestiveAnnouncementBanner />
+      </div>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 w-full bg-[#F5F0E7] text-[#352719] pb-20 md:pb-0 focus:outline-none">
         <Outlet />

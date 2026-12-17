@@ -18,7 +18,6 @@ import {
 import WhatsAppIcon from './WhatsAppIcon'
 import { trackWhatsAppClick } from '../utils/analytics'
 import { WHATSAPP_PHONE } from '../utils/whatsapp'
-import { SantaHat } from './ChristmasDecor'
 
 const VOLUME_TIER_LABELS = [
   'Standard Run • Volume tiers start at 2nd tier',
@@ -291,13 +290,42 @@ Please confirm official quote, turnaround time, artwork pre-flight check, and do
 
   return (
     <div className="relative w-full max-w-[590px] mx-auto min-w-0">
+      {/* Photorealistic Santa Claus standing behind the estimator card, peeking over the top edge */}
+      <img
+        src="/assets/seasonal/santa-peeking-bust.png"
+        alt=""
+        aria-hidden="true"
+        width="560"
+        height="588"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 -top-[108px] sm:-top-[120px] z-0 w-[175px] sm:w-[205px] h-auto drop-shadow-[0_8px_18px_rgba(53,39,25,0.16)]"
+      />
+
+      {/* Santa's two white-gloved hands resting naturally on the top edge of the card */}
+      <img
+        src="/assets/seasonal/santa-hand-left.png"
+        alt=""
+        aria-hidden="true"
+        width="240"
+        height="240"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none select-none absolute left-[15%] sm:left-[21%] -top-[38px] sm:-top-[43px] z-20 w-[60px] sm:w-[68px] h-auto drop-shadow-[0_6px_8px_rgba(53,39,25,0.22)]"
+      />
+      <img
+        src="/assets/seasonal/santa-hand-right.png"
+        alt=""
+        aria-hidden="true"
+        width="240"
+        height="240"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none select-none absolute right-[15%] sm:right-[21%] -top-[38px] sm:-top-[43px] z-20 w-[60px] sm:w-[68px] h-auto drop-shadow-[0_6px_8px_rgba(53,39,25,0.22)]"
+      />
+
       {/* Outer Elevated Luxury Card Container */}
-      <div className="relative rounded-3xl border border-[#DED2C1] bg-[#FAF8F3]/95 shadow-[0_22px_55px_-18px_rgba(53,39,25,0.2)] text-[#352719] p-4 sm:p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C5A989] hover:shadow-[0_26px_60px_-14px_rgba(121,92,67,0.22)] ring-1 ring-[#D4AF65]/15">
-        {/* Small plush Santa hat resting on the top-right corner (decorative only) */}
-        <SantaHat
-          size={52}
-          className="pointer-events-none absolute -right-2.5 sm:-right-4 -top-5 sm:-top-6 z-20 rotate-[12deg] select-none drop-shadow-[0_6px_10px_rgba(53,39,25,0.2)]"
-        />
+      <div className="relative z-10 rounded-3xl border border-[#DED2C1] bg-[#FAF8F3] shadow-[0_22px_55px_-18px_rgba(53,39,25,0.2)] text-[#352719] p-4 sm:p-6 transition-all duration-300 hover:border-[#C5A989] hover:shadow-[0_26px_60px_-14px_rgba(121,92,67,0.22)] ring-1 ring-[#D4AF65]/15">
 
         {/* Top Mode Navigation Switcher Tabs */}
         <div className="mb-4 flex items-center justify-between gap-1.5 rounded-2xl border border-[#DED2C1] bg-[#F5F0E7] p-1.5 shadow-xs">

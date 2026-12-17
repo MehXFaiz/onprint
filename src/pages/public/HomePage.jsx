@@ -34,7 +34,7 @@ import InfiniteProductMarquee from '../../components/InfiniteProductMarquee'
 import HeroPrintEstimator from '../../components/HeroPrintEstimator'
 import SEOHead from '../../components/SEOHead'
 import { CornerMarks, CmykDots } from '../../components/PrintMarks'
-import { SantaClaus, FestiveTree, GiftBox, FestiveCorner } from '../../components/ChristmasDecor'
+import { FestiveTree, GiftBox, FestiveCorner } from '../../components/ChristmasDecor'
 import { Snowfall } from '../../components/SeasonalDecor'
 import { getProducts } from '../../services/products'
 import { getPublicBlogs } from '../../services/blog'
@@ -188,7 +188,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* 1. PREMIUM EDITORIAL CHRISTMAS HERO (WARM BEIGE, EVERGREEN & GOLD)    */}
       {/* ========================================================================= */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#F5F0E7] via-[#FAF8F3] to-[#F5F0E7] text-[#352719] pt-8 sm:pt-12 lg:pt-14 pb-16 sm:pb-24">
+      <section className="relative isolate overflow-x-clip bg-gradient-to-b from-[#F5F0E7] via-[#FAF8F3] to-[#F5F0E7] text-[#352719] pt-8 sm:pt-12 lg:pt-28 pb-16 sm:pb-24">
         {/* Subtle Warm Festive & Atelier Ambient Radial Glows */}
         <div
           className="pointer-events-none hidden sm:block absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-[#795C43]/10 blur-[120px] -z-10"
@@ -229,13 +229,12 @@ export default function HomePage() {
             <GiftBox size={42} variant="crimson-gold" className="-ml-2 pb-1" />
           </div>
 
-          {/* Lower-right framing: warm lit tree, red & gold gifts, and attractive Santa Claus */}
+          {/* Lower-right framing: warm lit tree and red & gold gifts */}
           <div className="absolute bottom-0 right-2 xl:right-6 hidden lg:flex items-end gap-1.5">
             <div className="flex items-end gap-1.5 pb-1">
               <GiftBox size={46} variant="gold-crimson" />
               <GiftBox size={62} variant="crimson-gold" />
             </div>
-            <SantaClaus size={92} className="-mx-2 pb-0.5 rotate-[2deg]" />
             <FestiveTree size={172} className="opacity-95" />
           </div>
         </div>
@@ -359,7 +358,7 @@ export default function HomePage() {
             initial={{ opacity: 1, scale: 1, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 relative flex items-center justify-center min-w-0"
+            className="lg:col-span-6 relative flex items-center justify-center min-w-0 mt-24 sm:mt-28 lg:mt-0"
           >
             <HeroPrintEstimator />
           </motion.div>
